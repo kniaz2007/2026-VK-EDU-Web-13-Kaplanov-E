@@ -1,0 +1,72 @@
+{% extends 'questions/layout/base.html' %}
+{% block content %}
+<div class="col-8 registration ms-5">
+    <div class ="row">
+    <h2 class = "col-4">Registration</h2>
+    </div> 
+     <form action="{% url 'reg' %}" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+    <div class="my_error">
+    {% for error in form.non_field_errors %}
+        <p>{{ error }}</p>
+    {% endfor %}
+</div>
+    <div class = "row mb-3">
+        <h3 class = "col-2">User</h3>
+        <div class = "ms-1 col-5">
+            <input type="text" class="form-control col-5 inputuser" id = "username" name ="username" placeholder = "User" value="{{ form.username.value|default_if_none:'' }}">
+        </div>
+        {% if form.username.errors %}
+            <div class="text-danger">
+                {% for error in form.username.errors %}
+                    {{ error }}
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+    <div class = "row mb-3">
+        <h3 class = "col-2">NickName</h3>
+        <div class = "ms-1 col-5">
+            <input type="text" class="form-control col-5 inputuser" id = "first_name" name ="first_name" placeholder = "NickName" value="{{ form.first_name.value|default_if_none:'' }}">
+        </div>
+    </div>
+    <div class = "row mb-3">
+        <h3 class = "col-2">Email</h3>
+        <div class = "ms-1 col-5">
+            <input type="text" class="form-control col-5 inputuser" id = "email" name ="email" placeholder = "Email" value="{{ form.email.value|default_if_none:'' }}">
+        </div>
+    </div>
+    <div class = "row mb-3">
+        <h3 class = "col-2">Password</h3>
+        <div class = "ms-1 col-5">
+            <input type="password" class="form-control col-5 inputuser" id = "password" name ="password" placeholder = "Password">
+        </div>
+    </div>
+    <div class = "row mb-3">
+        <h3 class = "col-2">Repeat Password</h3>
+        <div class = "ms-1 col-5">
+            <input type="password" class="form-control col-5 inputuser" id = "password2" name ="password2" placeholder = "Password2" >
+        </div>
+    </div>
+     {% if form.password.errors %}
+    <div class="text-danger">
+    {% for error in form.password.errors %}
+    {{ error }}
+    {% endfor %}
+    </div>
+    {% endif %}
+    <div class="avatar">
+    <h3>Upload avatar</h3>
+        <input type="file" class="form-control" name="avatar" accept="image/*">
+    {% if form.avatar.errors %}
+        <div class="text-danger">
+            {% for error in form.avatar.errors %}
+                {{ error }}
+            {% endfor %}
+        </div>
+    {% endif %}
+    </div>
+<button type ="submit" class="my_btn_reg">Regisrtation!</button>
+</form>
+</div>
+{% endblock %}

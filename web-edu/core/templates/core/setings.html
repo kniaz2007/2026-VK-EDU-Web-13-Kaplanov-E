@@ -1,0 +1,44 @@
+{% extends 'questions/layout/base.html' %}
+{% load static %}
+{% block content %}
+<div class="col-8 registration ms-5">
+    <div class ="row">
+    <h2 class = "col-4">Settings: {{user.username}}</h2>
+    </div>
+    {% for error in form.non_field_errors %}
+        <p>{{ error }}</p>
+    {% endfor %}
+    <form action="{% url 'setings' %}" method="POST" enctype="multipart/form-data">
+        {% csrf_token %} 
+    <div class = "row mb-3">
+        <h3 class = "col-2">Login</h3>
+        <div class = "ms-1 col-5">
+            <input type="text" class="form-control col-5" name="username" value="{{ form.username.value }}">
+        </div>
+    </div>
+    <div class = "row mb-3">
+        <h3 class = "col-2">Email</h3>
+        <div class = "ms-1 col-5">
+           <input type="text" class="form-control col-5" name="email" value="{{ form.email.value }}">
+        </div>
+    </div>
+    <div class="avatar">
+    <h3>Upload avatar</h3>
+        {% if user.userprofile.avatar%}
+        <img class = "user-avatar" src= "{{ user.userprofile.avatar.url }}" alt="Аватарка">
+        {% else %}
+        <img class = "user-avatar" src="{% static 'img/icon.png' %}" alt="Аватарка">
+        {% endif %}
+        <input type="file" class="form-control" name="avatar" accept="image/*">
+        {% if form.avatar.errors %}
+        <div class="text-danger">
+            {% for error in form.avatar.errors %}
+                {{ error }}
+            {% endfor %}
+        </div>
+        {% endif %}
+</div>
+<button type ="submit" class="my_btn_save">Save</button>
+</form>
+</div>
+{% endblock %}
