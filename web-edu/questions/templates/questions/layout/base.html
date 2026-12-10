@@ -27,14 +27,22 @@
                 </a>
             </div>
             <div class = "col-1 user-info">
+                {% if user.is_authenticated %}
+                {% if user.userprofile.avatar%}
+                <img class = "user-avatar" src= "{{ user.userprofile.avatar.url }}" alt="Аватарка">
+                {% else %}
                 <img class = "user-avatar" src="{% static 'img/icon.png' %}" alt="Аватарка">
+                {% endif %}
+                {% else %}
+                <img class = "user-avatar" src="{% static 'img/icon.png' %}" alt="Аватарка">
+                {% endif %}
             </div>
             {% if user.is_authenticated %}
             <div class = "col-2 mt-2 head-user-actions">
                 
-                <h3>Dr. Pepper</h3>
+                <h3>{{ user.username }}</h3>
                 <a href ="{% url 'setings' %}"> Setings</a>
-                <a class ="logout" href =""> Logout</a>
+                <a class ="logout" href ="{% url 'logout' %}?next={{ request.path }}"> Logout</a>
                 </div>
                 {% else %}
                 <div class = "col-2 login-register">
@@ -70,4 +78,55 @@
         <p>© 2026 AskSage. Все права защищены.</p>
     </div>
 </footer>
+<script>
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+const csrftoken = getCookie('csrftoken');
+
+document.querySelectorAll('.like-btn').forEach(button => {
+    button.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        const id = this.dataset.id;
+        const type = this.dataset.type;
+        const isLike = this.dataset.isLike;
+        
+        const url = type === 'question' 
+            ? `/ajax/like_question/${id}/` 
+            : `/ajax/like_answer/${id}/`;
+            
+        const formData = new FormData();
+        formData.append('is_like', isLike);
+        
+        fetch(url, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': csrftoken,
+            },
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            const ratingElement = document.getElementById(`rating-${type}-${id}`);
+            if (ratingElement) {
+                ratingElement.textContent = data.rating;
+            }
+        })
+        .catch(error => console.error('Ошибка:', error));
+    });
+});
+</script>
+
 </body>

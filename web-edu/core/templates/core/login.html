@@ -1,0 +1,33 @@
+{% extends 'questions/layout/base.html' %}
+{% block content %}
+<div class="col-8 login">
+    <div class ="row">
+    <div class="my_error">
+    {% for error in form.non_field_errors %}
+        <p>{{ error }}</p>
+    {% endfor %}
+</div>
+    <h2 class = "col-4">Log in</h2>
+    </div> 
+    <div class = "row mb-3 ms-2">
+        <form action="{% url 'login' %}" method="POST">
+        <input type="hidden" name="next" value="{{ request.GET.next }}">
+        {% csrf_token %}
+        <label for ="username" class = "my_label">Username</label>
+        <div class = "ms-1 col-5">
+            <input type="text" class="form-control col-5 inputuser" id = "username" name ="username" placeholder = "Username">
+        </div>
+    </div>
+    <div class = "row mb-3 ms-2">
+        <label for ="password" class = "my_label">Password</label>
+        <div class = "ms-1 col-5">
+            <input type="password" class="form-control col-5 inputuser" id = "password" name ="password" placeholder = "Password">
+        </div>
+    </div>
+    <button type ="submit" class="my_btn_login">Log in!</button>
+    <div class = "ref_new_acc">
+    <a href ="{% url 'reg' %}">create a new account</a>
+    </div>
+</form>
+</div>
+{% endblock %}

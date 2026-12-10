@@ -1,5 +1,5 @@
 from django.db import models
-from django.db.models import Count
+from django.db.models import Count, Q
 
 class TagManager(models.Manager):
     def popular(self):
@@ -9,23 +9,24 @@ class TagManager(models.Manager):
 class QuestionManager(models.Manager):
     def new(self):
         return self.filter(is_active=True).prefetch_related('tags').order_by('-created_at').annotate(
-            likes_count=Count('questionlike'),
-            answers_count=Count('answer', distinct=True)
+            likes_count=Count('questionlike', filter=Q(questionlike__is_like=True), distinct=True),
+            answers_count=Count('answer', distinct=True),
         )
     def best(self):
         return self.filter(is_active=True).prefetch_related('tags').annotate(
-            likes_count=Count('questionlike')
+            likes_count=Count('questionlike', filter=Q(questionlike__is_like=True), distinct=True),
+            answers_count=Count('answer', distinct=True),
         ).order_by('-likes_count')
     def by_tag(self, tag_name):
         return self.filter(tags__name=tag_name, is_active=True).select_related('author').prefetch_related('tags').annotate(
-            likes_count=Count('questionlike')
+            likes_count=Count('questionlike', filter=Q(questionlike__is_like=True), distinct=True),
         )
 class AnswerManager(models.Manager):
     def new(self):
         return self.filter(is_active=True).select_related('author').order_by('-created_at').annotate(
-            likes_count=Count('answerlike')
+            likes_count=Count('answerlike', filter=Q(answerlike__is_like=True), distinct=True),
         )
     def best(self):
-        return self.filter(is_active=True).annotate.annotate(
-            likes_count=Count('answerlike')
+        return self.filter(is_active=True).annotate(
+            likes_count=Count('answerlike', filter=Q(answerlike__is_like=True), distinct=True),
         ).select_related('author').order_by('-likes_count')

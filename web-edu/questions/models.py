@@ -35,6 +35,7 @@ class Answer(DefaultModel):
     text = models.TextField(max_length=4095)
     question = models.ForeignKey(Question, on_delete=models.SET_NULL, null=True)
     author = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
+    is_correct = models.BooleanField(default=False)
     class Meta:
         verbose_name = "Ответ"
         verbose_name_plural = "Ответы"
@@ -43,7 +44,7 @@ class Answer(DefaultModel):
     objects = AnswerManager()
 class UserProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.SET_NULL, null=True, verbose_name = "Пользователь")
-    avatar = models.CharField(max_length=255)
+    avatar = models.ImageField(upload_to='avatars/', null=True, blank=True)
     class Meta:
         verbose_name = "Профиль"
         verbose_name_plural = "Профили"
@@ -51,6 +52,7 @@ class UserProfile(models.Model):
 class QuestionLike(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    is_like = models.BooleanField(default=True)
     class Meta:
         constraints = [
             models.UniqueConstraint(fields=['user', 'question'], name = 'unique_user_question_like')
@@ -63,6 +65,7 @@ class QuestionLike(models.Model):
 class AnswerLike(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     answer = models.ForeignKey(Answer, on_delete=models.CASCADE)
+    is_like = models.BooleanField(default=True)
     class Meta:
         constraints = [
             models.UniqueConstraint(fields=['user', 'answer'], name = 'unique_user_answer_like')
@@ -72,6 +75,9 @@ class AnswerLike(models.Model):
     def __str__(self):
         return f"Лайк пользователя {self.user} на ответ {self.answer}"
 
-
+class ImageModel(models.Model):
+    image = models.ImageField(upload_to='uploads/%Y/%m/')
+    user = models.ForeignKey(User, on_delete=models.PROTECT)
+    title = models.CharField(max_length=100)
 
 

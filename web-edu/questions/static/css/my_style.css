@@ -489,3 +489,29 @@ body {
 main {
     flex: 1;
 }
+.my_label {
+    color:aliceblue !important;
+    font-family: "Alegreya", serif;
+    margin-left: 15px;
+    font-size: 28px;
+}
+.inputuser::placeholder {
+    color:#C0C0C0 !important;
+}
+.my_error p{
+    color:red;
+    font-size: 20px;
+}
+.mark-correct-btn {
+    height: 50px;
+    width:100px;
+    background-color: #8E9EE8 !important;
+    color:#3C296E;;
+    border-radius: 7px;
+    border:2px solid aliceblue !important;  
+    font-size: 14px !important;
+}
+.to_account p {
+    font-size: 15px !important;
+    color:darkturquoise;
+}
